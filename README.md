@@ -14,6 +14,12 @@ App web installable sur téléphone (Safari : Partager > Sur l'écran d'accueil 
 - To do : tâches communes ou rattachées à une marque.
 - Choix de la marque en haut de l'écran : l'en-tête prend la couleur de la marque et tous les chiffres sont filtrés.
 
+## Charte
+
+Logo : un F construit en trois pièces assemblées, une par marque. Le piquet bois pour Remis à Neuf, le bras orange pour Dépannage 06, le bras bleu pour Atelier du Climat. Planche complète dans `assets/charte.svg`.
+
+Couleurs de l'app : ardoise #1E2A31 (en-tête, textes forts), chaux #F4F1EC (fond), pierre #7D7366 (textes secondaires). Les marques gardent leurs couleurs : Dépannage 06 #FD650B, Atelier du Climat #2B8FD6, Remis à Neuf #A3784E.
+
 ## Données
 
 Pas de base de données ni de compte : les données sont enregistrées dans le navigateur de l'appareil.
