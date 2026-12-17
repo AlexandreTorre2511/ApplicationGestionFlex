@@ -16,9 +16,9 @@ App web installable sur téléphone (Safari : Partager > Sur l'écran d'accueil 
 
 ## Charte
 
-Logo : un F construit en trois pièces assemblées, une par marque. Le piquet bois pour Remis à Neuf, le bras orange pour Dépannage 06, le bras bleu pour Atelier du Climat. Planche complète dans `assets/charte.svg`.
+Logo : sur fond chaux, un F construit en trois pièces assemblées, une par marque. Le piquet bois pour Remis à Neuf, le bras orange pour Dépannage 06, le bras bleu pour Atelier du Climat. Planche complète dans `assets/charte.svg`.
 
-Couleurs de l'app : ardoise #1E2A31 (en-tête, textes forts), chaux #F4F1EC (fond), pierre #7D7366 (textes secondaires). Les marques gardent leurs couleurs : Dépannage 06 #FD650B, Atelier du Climat #2B8FD6, Remis à Neuf #A3784E.
+Couleurs de l'app : azur #1458A8 (en-tête, onglets, boutons), chaux #F4F1EC (fond), pierre #7D7366 (textes secondaires). Les marques gardent leurs couleurs : Dépannage 06 #FD650B, Atelier du Climat #2B8FD6, Remis à Neuf #A3784E.
 
 ## Données
 
