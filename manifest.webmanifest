@@ -1,7 +1,7 @@
 {
-  "name": "AZUR BTP · Suivi des inters",
-  "short_name": "AZUR BTP",
-  "description": "Suivi des inters Dépannage 06, Atelier du Climat et Remis à Neuf : facture, paie des intervenants, to do.",
+  "name": "Flex BTP · Suivi des inters",
+  "short_name": "Flex BTP",
+  "description": "Suivi des inters Dépannage 06, Atelier du Climat et Remis à Neuf : facture, part AZUR BTP, répartition Khalil et Alex, paie des intervenants, to do.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",

@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#14233a">
 <meta name="robots" content="noindex">
-<title>AZUR BTP · Suivi des inters</title>
-<meta name="claude:search" content="Application mobile de suivi des interventions pour trois marques du bâtiment : dépannage, climatisation et rénovation. On y ajoute des inters, on coche les factures faites, on suit la paie des intervenants et une liste de tâches. En-tête coloré selon la marque, cartes blanches et barre d’onglets en bas, façon app de gestion terrain.">
+<title>Flex BTP · Suivi des inters</title>
+<meta name="claude:search" content="Application mobile Flex BTP de suivi des interventions pour trois marques du bâtiment : dépannage, climatisation et rénovation. On y ajoute des inters, on coche les factures faites, on suit la paie des intervenants et une liste de tâches. En-tête coloré selon la marque, cartes blanches et barre d’onglets en bas, façon app de gestion terrain.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="apple-mobile-web-app-title" content="AZUR BTP">
+<meta name="apple-mobile-web-app-title" content="Flex BTP">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
@@ -135,6 +135,15 @@ main{padding:18px 0}
 .add input,.add select{min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font-size:16px;background:#fff}
 .add{flex-wrap:wrap}.add input{flex:1 1 100%}.add select{flex:1}
 .note{font-size:14px;color:var(--mut);margin:0}
+.rp{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--soft);border-radius:12px;padding:10px 12px}
+.rpl{display:flex!important;align-items:center;gap:6px!important;color:var(--navy)!important}
+.rpl input{width:72px!important;min-height:44px!important;text-align:center}
+.rp input[type=range]{width:100%;accent-color:var(--navy);min-height:44px}
+.rpa{font-weight:600;color:var(--navy);white-space:nowrap}
+.rpt dl{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:10px 4px 0;font-size:14px}.rpt dt{color:var(--mut)}.rpt dd{margin:0;text-align:right;white-space:nowrap}
+.reps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:22px}
+.kp{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px}.kp span{display:block;font-size:13px;color:var(--mut)}.kp b{display:block;font:800 17px/1.3 Montserrat,sans-serif;color:var(--navy);white-space:nowrap}.kp small{font-size:12px;color:var(--mut)}
+@media(max-width:520px){.reps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;z-index:60;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:calc(100% - 32px)}
 .toast.on{opacity:1}
 .fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(84px + env(safe-area-inset-bottom));z-index:21;width:56px;height:56px;border-radius:50%;border:0;background:var(--acc);color:#fff;font-size:28px;box-shadow:0 8px 24px #0b1a3044;cursor:pointer}
@@ -179,6 +188,16 @@ const num=v=>{v=String(v??"").replace(/\s/g,"").replace(",",".");return v===""||
 const bc=k=>`--bc:${(MQ[k]||{}).c||"var(--navy)"}`;
 const sortI=()=>D.inters.sort((a,b)=>(a.date||"9999").localeCompare(b.date||"9999")||(a.created_at||"").localeCompare(b.created_at||""));
 
+// Répartition : 10 % du prix HT pour AZUR BTP quand l'inter est facturée, puis le reste (après paie des intervenants) partagé entre Khalil et Alex selon le % de l'inter.
+const TAUX_AZUR=0.10;
+let defK=50;try{const v=+localStorage.getItem(KEY+"-khalil");if(v>=0&&v<=100&&localStorage.getItem(KEY+"-khalil")!==null)defK=v}catch(e){}
+const pK=i=>i.part_khalil==null?50:Number(i.part_khalil);
+function rep(i,paies){
+  const prix=Number(i.prix)||0,azur=i.reglement==="facture"?Math.round(prix*TAUX_AZUR*100)/100:0;
+  const paie=(paies||paiesOf(i.id)).reduce((s,p)=>s+(Number(p.montant)||0),0);
+  const reste=prix-azur-paie,k=Math.round(reste*pK(i))/100;
+  return {prix,azur,paie,reste,khalil:k,alex:Math.round((reste-k)*100)/100};
+}
 const inM=i=>!mq||i.marque===mq;
 const IN=()=>D.inters.filter(inM);
 const interOf=id=>D.inters.find(i=>i.id===id)||{};
@@ -192,7 +211,7 @@ function render(){
   const ca=IN().filter(i=>i.statut!=="annulee").reduce((s,i)=>s+(Number(i.prix)||0),0);
   document.documentElement.style.setProperty("--hd",mq?MQ[mq].h:"var(--navy)");
   document.querySelector('meta[name=theme-color]').content=mq?MQ[mq].h:"#14233a";
-  $("app").innerHTML=`<header><div class="wrap"><div class="brand"><img src="icon-192.png" alt=""><div><b>${mq?esc(MQ[mq].n):"AZUR BTP"}</b><small>Suivi des inters</small></div><div class="sp"></div><button class="ico" data-a="reglages" aria-label="Sauvegarde et réglages"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg></button></div>
+  $("app").innerHTML=`<header><div class="wrap"><div class="brand"><img src="icon-192.png" alt=""><div><b>${mq?esc(MQ[mq].n):"Flex BTP"}</b><small>Suivi des inters</small></div><div class="sp"></div><button class="ico" data-a="reglages" aria-label="Sauvegarde et réglages"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg></button></div>
   <div class="marques" role="group" aria-label="Marque"><button class="mq" data-m="" aria-pressed="${!mq}">Toutes</button>${Object.entries(MQ).map(([k,v])=>`<button class="mq" data-m="${k}" aria-pressed="${mq===k}"><i style="background:${v.c}"></i>${esc(v.n)}</button>`).join("")}</div>
   <div class="kpis"><div class="kpi ${af.length?"hot":""}"><span>À facturer</span><b>${af.length}</b></div><div class="kpi ${av.length?"hot":""}"><span>À virer</span><b>${eur0(av.reduce((s,p)=>s+Number(p.montant),0))}</b></div><div class="kpi"><span>CA des inters</span><b>${eur0(ca)}</b></div></div></div></header>
   <main><div class="wrap" id="view"></div></main>
@@ -205,14 +224,15 @@ function card(i){
   const ps=paiesOf(i.id),m=MQ[i.marque]||{};
   return `<button class="card" style="${bc(i.marque)}" data-a="open" data-id="${esc(i.id)}"><div class="top"><div><h3>${esc(i.client)}</h3><div class="meta">${esc(dfr(i.date))}${i.prestation?" · "+esc(i.prestation):""}</div></div><span class="price">${i.prix!=null?eur(i.prix):"Prix ?"}</span></div>
   <div class="row">${mq?"":`<span class="pill pm">${esc(m.n||"")}</span>`}<span class="pill s-${esc(i.statut)}">${ST[i.statut]||""}</span><span class="pill r-${esc(i.reglement)}">${RG[i.reglement]||""}</span>${i.reglement==="facture"&&i.statut==="terminee"?`<span class="pill ${i.facture_faite?"f-ok":"f-no"}">${i.facture_faite?"Facture faite":"Facture à faire"}</span>`:""}</div>
-  ${ps.length?`<div class="who" style="margin-top:8px">${ps.map(p=>esc(p.intervenant)+" "+eur(p.montant)).join(", ")}</div>`:""}</button>`;
+  ${ps.length?`<div class="who" style="margin-top:8px">${ps.map(p=>esc(p.intervenant)+" "+eur(p.montant)).join(", ")}</div>`:""}
+  ${i.prix!=null?(()=>{const r=rep(i,ps);return `<div class="who" style="margin-top:4px">${r.azur?"AZUR BTP "+eur(r.azur)+" · ":""}Khalil ${eur(r.khalil)} (${pK(i)} %) · Alex ${eur(r.alex)} (${100-pK(i)} %)</div>`})():""}</button>`;
 }
 function bilan(){
   const mois=new Date().toISOString().slice(0,7);
   return `<div class="bilan">${Object.entries(MQ).map(([k,v])=>{const xs=D.inters.filter(i=>i.marque===k&&i.statut!=="annulee");const mm=xs.filter(i=>(i.date||"").startsWith(mois));
-    const term=mm.filter(i=>i.statut==="terminee");const cout=D.paies.filter(p=>term.some(i=>i.id===p.inter_id)).reduce((s,p)=>s+Number(p.montant),0);const caT=term.reduce((s,i)=>s+(Number(i.prix)||0),0);
+    const term=mm.filter(i=>i.statut==="terminee");const caT=term.reduce((s,i)=>s+(Number(i.prix)||0),0);const net=term.reduce((s,i)=>s+rep(i).reste,0);
     const av=xs.filter(i=>i.statut==="a_planifier"||i.statut==="planifie").length;
-    return `<button class="bl" style="${bc(k)}" data-m="${k}" aria-label="Voir ${esc(v.n)}"><h3>${esc(v.n)}</h3><span class="v">${eur0(caT)}</span><span class="s">réalisé ce mois</span><span class="s">marge ${eur0(caT-cout)}</span><span class="s">${av} à venir</span></button>`}).join("")}</div>`;
+    return `<button class="bl" style="${bc(k)}" data-m="${k}" aria-label="Voir ${esc(v.n)}"><h3>${esc(v.n)}</h3><span class="v">${eur0(caT)}</span><span class="s">réalisé ce mois</span><span class="s">à partager ${eur0(net)}</span><span class="s">${av} à venir</span></button>`}).join("")}</div>`;
 }
 function vInters(){
   const F={actives:i=>i.statut==="a_planifier"||i.statut==="planifie",a_planifier:i=>i.statut==="a_planifier",planifie:i=>i.statut==="planifie",terminee:i=>i.statut==="terminee",annulee:i=>i.statut==="annulee",toutes:()=>true};
@@ -235,12 +255,21 @@ function vFacture(){
   ${faites.length?`<div class="grp">Factures faites récemment</div><div class="list">${faites.map(i=>row(i,true)).join("")}</div>`:""}
   ${esp.length?`<div class="grp">Réglées en espèces, sans facture</div><div class="list">${esp.map(i=>`<div class="todo"><div class="tx"><b>${esc(i.client)}</b><span>${sub(i)}</span></div><span class="price">${i.prix!=null?eur(i.prix):""}</span></div>`).join("")}</div>`:""}`;
 }
+function vRep(){
+  const xs=IN().filter(i=>i.statut==="terminee");
+  if(!xs.length)return "";
+  const mois=new Date().toISOString().slice(0,7);
+  const tot=ys=>ys.reduce((a,i)=>{const r=rep(i);a.azur+=r.azur;a.khalil+=r.khalil;a.alex+=r.alex;a.ca+=r.prix;return a},{ca:0,azur:0,khalil:0,alex:0});
+  const m=tot(xs.filter(i=>(i.date||"").startsWith(mois))),t=tot(xs);
+  const col=(n,k)=>`<div class="kp"><span>${n}</span><b>${eur0(m[k])}</b><small>${eur0(t[k])} au total</small></div>`;
+  return `<div class="bar"><h2>Répartition des inters terminées</h2></div><div class="reps">${col("CA du mois","ca")}${col("AZUR BTP","azur")}${col("Khalil","khalil")}${col("Alex","alex")}</div>`;
+}
 function vPaie(){
   const live=D.paies.filter(p=>{const i=interOf(p.inter_id);return i.statut!=="annulee"&&inM(i)});
   const by={};live.forEach(p=>{(by[p.intervenant]=by[p.intervenant]||[]).push(p)});
   const names=Object.keys(by).sort((a,b)=>by[b].filter(p=>!p.vire).length-by[a].filter(p=>!p.vire).length||a.localeCompare(b));
-  if(!names.length)return `<div class="bar"><h2>Paie des intervenants</h2></div><div class="empty">Aucune paie saisie. Ajoute les intervenants et leur montant dans une inter.</div>`;
-  return `<div class="bar"><h2>Paie des intervenants</h2></div><div class="list cols">${names.map(n=>{
+  if(!names.length)return `${vRep()}<div class="bar"><h2>Paie des intervenants</h2></div><div class="empty">Aucune paie saisie. Ajoute les intervenants et leur montant dans une inter.</div>`;
+  return `${vRep()}<div class="bar"><h2>Paie des intervenants</h2></div><div class="list cols">${names.map(n=>{
     const ps=by[n].slice().sort((a,b)=>a.vire-b.vire);const due=ps.filter(p=>!p.vire).reduce((s,p)=>s+Number(p.montant),0);
     return `<div class="person"><div class="hd"><div class="av">${esc(ini(n))}</div><div class="tx"><b>${esc(n)}</b><span>${due?"Reste à virer":"Tout est viré"}</span></div><span class="tot">${eur(due)}</span></div>
     ${ps.map(p=>{const i=interOf(p.inter_id);return `<div class="line ${p.vire?"done":""}"><button class="ck" role="checkbox" aria-checked="${!!p.vire}" aria-label="Virement fait" data-a="vire" data-id="${esc(p.id)}">${tick}</button><div class="tx"><b>${esc(i.client||"")}</b>${mq?"":esc((MQ[i.marque]||{}).n||"")+" · "}${esc(dfr(i.date))}</div><span class="m">${eur(p.montant)}</span></div>`}).join("")}
@@ -257,6 +286,7 @@ function vTodo(){
 
 function openSheet(i){
   edit=i?JSON.parse(JSON.stringify(i)):{marque:mq||"depannage06",client:"",date:"",prestation:"",prix:"",statut:"a_planifier",reglement:"facture",facture_faite:false,notes:""};
+  if(edit.part_khalil==null)edit.part_khalil=i?50:defK;
   edit._paies=i?paiesOf(i.id).map(p=>({...p})):[];edit._del=[];
   drawSheet();$("sheet").classList.add("on");document.body.style.overflow="hidden";
   setTimeout(()=>{const f=$("fc");if(f&&!i)f.focus()},60);
@@ -274,23 +304,35 @@ function drawSheet(){
    ${e.reglement==="facture"?`<div class="sw" data-a="tgfact"><span class="ck" role="checkbox" aria-checked="${!!e.facture_faite}">${tick}</span>Facture faite</div>`:""}
    <div><div class="mt" style="font-size:14px;color:var(--mut);margin-bottom:6px">Intervenants et paie</div><div class="paies">${e._paies.map((p,k)=>`<div class="pl"><input list="noms" data-p="${k}" data-f="intervenant" value="${esc(p.intervenant)}" placeholder="Nom" aria-label="Intervenant"><input data-p="${k}" data-f="montant" inputmode="decimal" value="${p.montant??""}" placeholder="€" aria-label="Montant"><button type="button" class="x" data-a="rmp" data-k="${k}" aria-label="Retirer">×</button></div>`).join("")}
    <button type="button" class="btn sm ghost" data-a="addp">Ajouter un intervenant</button></div><datalist id="noms">${names.map(n=>`<option value="${esc(n)}">`).join("")}</datalist></div>
+   <div><div class="mt" style="font-size:14px;color:var(--mut);margin-bottom:6px">Répartition Khalil / Alex</div>
+    <div class="rp"><label class="rpl">Khalil<input name="part_khalil" type="number" inputmode="numeric" min="0" max="100" step="1" value="${pK(e)}" aria-label="Part de Khalil en %"><span>%</span></label><input type="range" min="0" max="100" step="5" value="${pK(e)}" data-a="rng" aria-label="Curseur de répartition"><span class="rpa">Alex <b id="rpa">${100-pK(e)}</b> %</span></div>
+    <div class="rpt" id="rpt"></div></div>
    <label>Notes<textarea name="notes" placeholder="Adresse, accès, contact…">${esc(e.notes)}</textarea></label>
    ${e.id?`<button type="button" class="btn danger" data-a="del">Supprimer l'inter</button>`:""}
   </form></div>
   <div class="ft"><button class="btn ghost" data-a="close">Annuler</button><button class="btn" data-a="save" style="background:${MQ[e.marque].h}">Enregistrer</button></div>`;
+  recap();
 }
 function readForm(){const f=$("ff");if(!f)return;const fd=new FormData(f);["client","date","prestation","prix","notes"].forEach(k=>edit[k]=fd.get(k)??"");
+  const k=num(fd.get("part_khalil"));edit.part_khalil=k==null?50:Math.max(0,Math.min(100,Math.round(k)));
   document.querySelectorAll("#ff [data-p]").forEach(el=>{edit._paies[+el.dataset.p][el.dataset.f]=el.value})}
+function recap(){
+  if(!edit||!$("rpt"))return;readForm();
+  const r=rep({prix:num(edit.prix),reglement:edit.reglement,part_khalil:edit.part_khalil},edit._paies.map(p=>({montant:num(p.montant)||0})));
+  $("rpa").textContent=100-edit.part_khalil;
+  $("rpt").innerHTML=`<dl>${[["Prix HT",r.prix],...(edit.reglement==="facture"?[["AZUR BTP (10 %)",-r.azur]]:[]),["Paie intervenants",-r.paie],["Reste à partager",r.reste]].map(([a,b])=>`<dt>${a}</dt><dd>${eur(b)}</dd>`).join("")}<dt><b>Khalil</b></dt><dd><b>${eur(r.khalil)}</b></dd><dt><b>Alex</b></dt><dd><b>${eur(r.alex)}</b></dd></dl>`;
+}
 function closeSheet(){$("sheet").classList.remove("on");document.body.style.overflow="";edit=null}
 
 function save(){
   readForm();if(!edit.client.trim()){toast("Indique le client");$("fc").focus();return}
   const now=new Date().toISOString();
-  const row={id:edit.id||uid(),marque:edit.marque,client:edit.client.trim(),date:edit.date||null,prestation:edit.prestation.trim(),prix:num(edit.prix),statut:edit.statut,reglement:edit.reglement,facture_faite:edit.reglement==="facture"&&!!edit.facture_faite,notes:edit.notes,created_at:edit.created_at||now,updated_at:now};
+  const row={id:edit.id||uid(),marque:edit.marque,client:edit.client.trim(),date:edit.date||null,prestation:edit.prestation.trim(),prix:num(edit.prix),statut:edit.statut,reglement:edit.reglement,facture_faite:edit.reglement==="facture"&&!!edit.facture_faite,part_khalil:edit.part_khalil,notes:edit.notes,created_at:edit.created_at||now,updated_at:now};
   const k=D.inters.findIndex(i=>i.id===row.id);if(k>=0)D.inters[k]=row;else D.inters.push(row);
   D.paies=D.paies.filter(p=>!edit._del.includes(p.id));
   edit._paies.forEach(p=>{if(!String(p.intervenant).trim())return;const r={id:p.id||uid(),inter_id:row.id,intervenant:p.intervenant.trim(),montant:num(p.montant)||0,vire:!!p.vire,created_at:p.created_at||now};
     const j=D.paies.findIndex(x=>x.id===r.id);if(j>=0)D.paies[j]=r;else D.paies.push(r)});
+  defK=row.part_khalil;try{localStorage.setItem(KEY+"-khalil",String(defK))}catch(e){}
   sortI();persist();closeSheet();render();toast("Inter enregistrée");
 }
 
@@ -341,6 +383,10 @@ document.addEventListener("click",ev=>{
 });
 document.addEventListener("submit",e=>{if(e.target.id!=="tdf")return;e.preventDefault();const v=$("tdi").value.trim();if(!v)return;
   D.todos.push({id:uid(),marque:mq||($("tdm")?$("tdm").value:"")||null,titre:v,fait:false,fait_at:null,created_at:new Date().toISOString()});persist();render();toast("Tâche ajoutée");const i=$("tdi");if(i)i.focus()});
+document.addEventListener("input",e=>{if(!edit||!e.target.closest("#ff"))return;
+  if(e.target.dataset.a==="rng"){const n=document.querySelector('#ff [name=part_khalil]');n.value=e.target.value}
+  else if(e.target.name==="part_khalil"){const r=document.querySelector('#ff [data-a=rng]');if(r)r.value=e.target.value}
+  recap()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&edit)closeSheet()});
 window.addEventListener("storage",e=>{if(e.key===KEY&&!edit){try{const s=JSON.parse(e.newValue);D={inters:s.inters,paies:s.paies||[],todos:s.todos||[]};render()}catch(_){}}});
 render();
