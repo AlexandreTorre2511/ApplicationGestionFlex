@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1458a8">
+<meta name="theme-color" content="#2b2622">
 <meta name="robots" content="noindex">
 <title>Flex BTP · Suivi des inters</title>
 <meta name="claude:search" content="Application mobile Flex BTP de suivi des interventions pour trois marques du bâtiment : dépannage, climatisation et rénovation. On y ajoute des inters, on coche les factures faites, on suit la paie des intervenants et une liste de tâches. En-tête coloré selon la marque, cartes blanches et barre d’onglets en bas, façon app de gestion terrain.">
@@ -15,8 +15,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 <style>
-/* Charte Flex BTP : azur, chaux, pierre ; les couleurs des marques restent celles de leurs logos. */
-:root{--navy:#1458a8;--navyd:#0d3d78;--soft:#ebe5dc;--ink:#1a1c1d;--mut:#5e564c;--line:#ddd5ca;--field:#9a9084;--acc:#fd650b;--stone:#7d7366;--err:#b42318;--ok:#1f7a4d;--bg:#f4f1ec;
+/* Charte Flex BTP : terre d'ombre, chaux, bois, tirés du logo ; les couleurs des marques restent celles de leurs logos. */
+:root{--navy:#2b2622;--navyd:#1f1b18;--soft:#ebe4d9;--ink:#2b2622;--mut:#665c51;--line:#ddd4c7;--field:#9c9183;--acc:#a3784e;--stone:#7d7366;--err:#b42318;--ok:#1f7a4d;--bg:#f4f1ec;
   --b-depannage06:#fd650b;--b-atelierduclimat:#2b8fd6;--b-remisaneuf:#a3784e}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
@@ -26,27 +26,27 @@ button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .wrap{max-width:980px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left))}
 
-header{background:var(--hd,var(--navy));color:#fff;padding:calc(14px + env(safe-area-inset-top)) 0 18px;transition:background .3s}
+header{background:var(--navy);color:#f4f1ec;padding:calc(14px + env(safe-area-inset-top)) 0 18px;border-bottom:5px solid transparent;border-image:var(--strip) 1}
 .brand{display:flex;align-items:center;gap:10px}
 .brand img{width:38px;height:38px;border-radius:10px;box-shadow:0 0 0 1px #ffffff30}
-.lg{display:flex;align-items:center;gap:10px}.lg b{font:800 22px/1 Montserrat,sans-serif;letter-spacing:-.02em}.lg em{font:500 22px/1 Montserrat,sans-serif;font-style:normal;color:#cfe0f5}
+.lg{display:flex;align-items:center;gap:10px}.lg b{font:800 22px/1 Montserrat,sans-serif;letter-spacing:-.02em}.lg em{font:500 22px/1 Montserrat,sans-serif;font-style:normal;color:#c2b3a0}
 .brand b{display:block;font:700 16px/1.2 Montserrat,sans-serif}.brand small{opacity:.75;font-size:13px}
 .brand .sp{flex:1}
-.ico{width:44px;height:44px;border-radius:50%;border:0;background:#ffffff1f;color:#fff;display:grid;place-items:center;cursor:pointer}
+.ico{width:44px;height:44px;border-radius:50%;border:0;background:#f4f1ec1f;color:#f4f1ec;display:grid;place-items:center;cursor:pointer}
 .marques{display:flex;gap:6px;overflow-x:auto;margin-top:16px;scrollbar-width:none}
-.mq{flex:none;display:inline-flex;align-items:center;gap:8px;border:1px solid #ffffff40;background:none;color:#fff;border-radius:999px;padding:0 14px;min-height:40px;font-size:14px;font-weight:600;cursor:pointer}
+.mq{flex:none;display:inline-flex;align-items:center;gap:8px;border:1px solid #f4f1ec40;background:none;color:#f4f1ec;border-radius:999px;padding:0 14px;min-height:40px;font-size:14px;font-weight:600;cursor:pointer}
 .mq i{width:10px;height:10px;border-radius:3px;flex:none}
-.mq[aria-pressed=true]{background:#fff;color:var(--navy);border-color:#fff}
+.mq[aria-pressed=true]{background:#f4f1ec;color:var(--navy);border-color:#f4f1ec}
 .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
-.kpi{background:#ffffff14;border-radius:14px;padding:12px}
-.kpi span{display:block;font-size:13px;color:#dde4ee}
+.kpi{padding:4px 0 2px 14px;border-left:1px solid #f4f1ec33}.kpi:first-child{padding-left:0;border-left:0}
+.kpi span{display:block;font-size:13px;color:#c2b3a0}
 .kpi b{font:800 clamp(18px,5vw,24px)/1.2 Montserrat,sans-serif;white-space:nowrap}
-.kpi.hot b{color:#ffd2ad}
+.kpi.hot b{color:#e2b98c}
 
-.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;display:flex;gap:4px;background:var(--navyd);padding:6px;border-radius:999px;box-shadow:0 10px 30px #0b1a3055;width:min(520px,calc(100% - 24px))}
-.tabs button{flex:1;border:0;background:none;color:#cfd8e4;border-radius:999px;min-height:48px;font-weight:600;cursor:pointer;position:relative;transition:background .2s,color .2s}
+.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;display:flex;gap:4px;background:var(--navyd);padding:6px;border-radius:999px;box-shadow:0 8px 24px #1f1b1840;width:min(520px,calc(100% - 24px))}
+.tabs button{flex:1;border:0;background:none;color:#c2b3a0;border-radius:999px;min-height:48px;font-weight:600;cursor:pointer;position:relative;transition:background .2s,color .2s}
 .tabs button[aria-selected=true]{background:#fff;color:var(--navy)}
-.tabs .n{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:10px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;margin-left:5px;padding:0 6px}
+.tabs .n{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:10px;background:#e2b98c;color:#2b2622;font-size:12px;font-weight:700;margin-left:5px;padding:0 6px}
 @media(max-width:400px){.tabs button{font-size:14px}.tabs .n{position:absolute;top:2px;right:2px;margin:0;min-width:18px;height:18px;font-size:11px;padding:0 5px}}
 
 main{padding:18px 0}
@@ -61,7 +61,7 @@ main{padding:18px 0}
 .btn.danger{background:#fff;color:var(--err);border:1px solid #f0c4bf}
 
 .list{display:grid;gap:10px}
-.card{background:#fff;border:1px solid var(--line);border-left:4px solid var(--bc,var(--navy));border-radius:16px;padding:14px 16px;cursor:pointer;text-align:left;width:100%;display:block;transition:transform .15s}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;cursor:pointer;text-align:left;width:100%;display:block;transition:transform .15s}
 .card:active{transform:scale(.99)}
 .card .top{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}
 .card h3{font-size:16px;color:var(--navy);line-height:1.3}
@@ -70,9 +70,9 @@ main{padding:18px 0}
 .price{font:700 16px Montserrat,sans-serif;white-space:nowrap}
 .pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;white-space:nowrap}
 .pm{background:color-mix(in srgb,var(--bc) 14%,#fff);color:color-mix(in srgb,var(--bc) 70%,#000)}
-.s-a_planifier{background:#fff4e0;color:#8a5300}.s-planifie{background:var(--soft);color:var(--navy)}
+.s-a_planifier{background:#fff4e0;color:#8a5300}.s-planifie{background:#e4ebf0;color:#33505f}
 .s-terminee{background:#e3f4ea;color:var(--ok)}.s-annulee{background:#f1f2f4;color:var(--mut)}
-.r-facture{background:var(--navy);color:#fff}.r-especes{background:#f4ead2;color:#6b4e00}
+.r-facture{background:var(--navy);color:#f4f1ec}.r-especes{background:#f4ead2;color:#6b4e00}
 .f-ok{background:#e3f4ea;color:var(--ok)}.f-no{background:#fde8e6;color:var(--err)}
 .sec{margin-bottom:22px}
 .sech{display:flex;align-items:center;gap:10px;margin:4px 4px 10px}
@@ -104,15 +104,15 @@ main{padding:18px 0}
 .ck[aria-checked=true]{background:var(--navy)}.ck[aria-checked=true] svg{opacity:1;transform:none}
 
 .bilan{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:18px}
-.bl{background:#fff;border:1px solid var(--line);border-top:4px solid var(--bc);border-radius:14px;padding:10px 12px;text-align:left;cursor:pointer;font:inherit}
-.bl h3{font-size:13px;color:var(--navy);line-height:1.25}
+.bl{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-align:left;cursor:pointer;font:inherit}
+.bl h3{font-size:13px;color:var(--navy);line-height:1.25}.bl h3::before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--bc);margin-right:6px;vertical-align:1px}
 .bl .v{display:block;font:800 17px/1.3 Montserrat,sans-serif;margin-top:6px;white-space:nowrap}
 .bl .s{display:block;font-size:12px;color:var(--mut);line-height:1.35}
 @media(min-width:760px){.bl{padding:14px 16px}.bl h3{font-size:15px}.bl .v{font-size:22px}.bl .s{font-size:13px}}
 
 .sheet{position:fixed;inset:0;z-index:40;display:none}
 .sheet.on{display:block}
-.sheet .bk{position:absolute;inset:0;background:#0b1626aa}
+.sheet .bk{position:absolute;inset:0;background:#1f1b18aa}
 .sheet .pn{position:absolute;right:0;top:0;bottom:0;width:min(520px,100%);background:#fff;display:flex;flex-direction:column;animation:in .25s cubic-bezier(.2,0,0,1)}
 @keyframes in{from{transform:translateX(24px);opacity:0}}
 .sheet .ph{background:var(--navy);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 14px;display:flex;align-items:center;gap:10px}
@@ -127,7 +127,7 @@ main{padding:18px 0}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .seg{display:flex;background:var(--soft);border-radius:12px;padding:4px;gap:4px;flex-wrap:wrap}
 .seg button{flex:1;border:0;background:none;border-radius:9px;min-height:42px;font-weight:600;color:var(--navy);cursor:pointer;font-size:14px;padding:0 8px}
-.seg button[aria-pressed=true]{background:#fff;box-shadow:0 1px 4px #0b1a3022}
+.seg button[aria-pressed=true]{background:#fff;box-shadow:0 1px 3px #2b262226}
 .sw{display:flex;align-items:center;gap:12px;background:var(--soft);border-radius:12px;padding:12px;cursor:pointer;font-weight:600;color:var(--navy)}
 .paies{display:grid;gap:8px}
 .pl{display:grid;grid-template-columns:minmax(0,1fr) 110px 44px;gap:8px;align-items:center}
@@ -148,9 +148,9 @@ main{padding:18px 0}
 @media(max-width:520px){.reps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;z-index:60;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:calc(100% - 32px)}
 .toast.on{opacity:1}
-.fab{background:var(--fab,var(--navy))!important;position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(84px + env(safe-area-inset-bottom));z-index:21;width:56px;height:56px;border-radius:50%;border:0;background:var(--acc);color:#fff;font-size:28px;box-shadow:0 8px 24px #0b1a3044;cursor:pointer}
+.fab{background:var(--navy)!important;position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(84px + env(safe-area-inset-bottom));z-index:21;width:56px;height:56px;border-radius:50%;border:0;background:var(--acc);color:#fff;font-size:28px;box-shadow:0 6px 18px #2b262240;cursor:pointer}
 @media(min-width:760px){.list.cols{grid-template-columns:1fr 1fr}.fab{bottom:24px}}
-@media(max-width:380px){.kpis{gap:6px}.kpi{padding:10px 8px}.two{grid-template-columns:1fr}.pl{grid-template-columns:minmax(0,1fr) 90px 44px}}
+@media(max-width:380px){.kpis{gap:6px}.kpi{padding-left:8px}.two{grid-template-columns:1fr}.pl{grid-template-columns:minmax(0,1fr) 90px 44px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -212,8 +212,7 @@ const TD=()=>D.todos.filter(t=>!mq||!t.marque||t.marque===mq);
 function render(){
   const af=aFacturer(),av=aVirer(),td=TD().filter(t=>!t.fait);
   const ca=IN().filter(i=>i.statut!=="annulee").reduce((s,i)=>s+(Number(i.prix)||0),0);
-  document.documentElement.style.setProperty("--hd",mq?MQ[mq].h:"var(--navy)");document.documentElement.style.setProperty("--fab",mq?MQ[mq].c:"var(--navy)");
-  document.querySelector('meta[name=theme-color]').content=mq?MQ[mq].h:"#1458a8";
+  document.documentElement.style.setProperty("--strip",mq?`linear-gradient(90deg,${MQ[mq].c},${MQ[mq].c})`:"linear-gradient(90deg,#a3784e 0 33.3%,#fd650b 33.3% 66.6%,#2b8fd6 66.6%)");
   $("app").innerHTML=`<header><div class="wrap"><div class="brand">${mq?`<img src="icon-192.png" alt=""><div><b>${esc(MQ[mq].n)}</b><small>Flex BTP · Suivi des inters</small></div>`:`<div><h1 style="margin:0">${LOGO}</h1></div>`}<div class="sp"></div><button class="ico" data-a="reglages" aria-label="Sauvegarde et réglages"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg></button></div>
   <div class="marques" role="group" aria-label="Marque"><button class="mq" data-m="" aria-pressed="${!mq}">Toutes</button>${Object.entries(MQ).map(([k,v])=>`<button class="mq" data-m="${k}" aria-pressed="${mq===k}"><i style="background:${v.c}"></i>${esc(v.n)}</button>`).join("")}</div>
   <div class="kpis"><div class="kpi ${af.length?"hot":""}"><span>À facturer</span><b>${af.length}</b></div><div class="kpi ${av.length?"hot":""}"><span>À virer</span><b>${eur0(av.reduce((s,p)=>s+Number(p.montant),0))}</b></div><div class="kpi"><span>CA des inters</span><b>${eur0(ca)}</b></div></div></div></header>
@@ -252,7 +251,7 @@ function vFacture(){
   const faites=IN().filter(i=>i.statut==="terminee"&&i.reglement==="facture"&&i.facture_faite).slice(-10).reverse();
   const esp=IN().filter(i=>i.statut==="terminee"&&i.reglement==="especes").slice(-10).reverse();
   const sub=i=>`${mq?"":esc((MQ[i.marque]||{}).n||"")+" · "}${esc(dfr(i.date))}${i.prestation?" · "+esc(i.prestation):""}`;
-  const row=(i,done)=>`<div class="todo" style="border-left:4px solid ${(MQ[i.marque]||{}).c}"><button class="ck" role="checkbox" aria-checked="${!!done}" aria-label="Facture faite pour ${esc(i.client)}" data-a="fact" data-id="${esc(i.id)}">${tick}</button><div class="tx"><b>${esc(i.client)}</b><span>${sub(i)}</span></div><span class="price">${i.prix!=null?eur(i.prix):"Prix ?"}</span></div>`;
+  const row=(i,done)=>`<div class="todo"><button class="ck" role="checkbox" aria-checked="${!!done}" aria-label="Facture faite pour ${esc(i.client)}" data-a="fact" data-id="${esc(i.id)}">${tick}</button><div class="tx"><b>${esc(i.client)}</b><span>${sub(i)}</span></div><span class="price">${i.prix!=null?eur(i.prix):"Prix ?"}</span></div>`;
   return `<div class="bar"><h2>À facturer</h2></div>
   ${af.length?`<div class="list">${af.map(i=>row(i,false)).join("")}</div>`:`<div class="empty">Tout est facturé.</div>`}
   ${faites.length?`<div class="grp">Factures faites récemment</div><div class="list">${faites.map(i=>row(i,true)).join("")}</div>`:""}
@@ -280,7 +279,7 @@ function vPaie(){
 }
 function vTodo(){
   const xs=TD(),open=xs.filter(t=>!t.fait),done=xs.filter(t=>t.fait&&(!t.fait_at||Date.now()-new Date(t.fait_at)<30*864e5));
-  const row=t=>`<div class="todo ${t.fait?"fait":""}" ${t.marque?`style="border-left:4px solid ${MQ[t.marque].c}"`:""}><button class="ck" role="checkbox" aria-checked="${!!t.fait}" aria-label="Fait : ${esc(t.titre)}" data-a="tdk" data-id="${esc(t.id)}">${tick}</button><div class="tx"><b>${esc(t.titre)}</b>${t.marque&&!mq?`<span>${esc(MQ[t.marque].n)}</span>`:""}</div><button class="x" data-a="tdx" data-id="${esc(t.id)}" aria-label="Supprimer ${esc(t.titre)}">×</button></div>`;
+  const row=t=>`<div class="todo ${t.fait?"fait":""}"><button class="ck" role="checkbox" aria-checked="${!!t.fait}" aria-label="Fait : ${esc(t.titre)}" data-a="tdk" data-id="${esc(t.id)}">${tick}</button><div class="tx"><b>${esc(t.titre)}</b>${t.marque&&!mq?`<span>${esc(MQ[t.marque].n)}</span>`:""}</div><button class="x" data-a="tdx" data-id="${esc(t.id)}" aria-label="Supprimer ${esc(t.titre)}">×</button></div>`;
   return `<div class="bar"><h2>To do</h2></div>
   <form class="add" id="tdf" autocomplete="off"><input id="tdi" placeholder="Nouvelle tâche" aria-label="Nouvelle tâche" maxlength="200">${mq?"":`<select id="tdm" aria-label="Marque"><option value="">Commun</option>${Object.entries(MQ).map(([k,v])=>`<option value="${k}">${esc(v.n)}</option>`).join("")}</select>`}<button class="btn" type="submit">Ajouter</button></form>
   ${open.length?`<div class="list">${open.map(row).join("")}</div>`:`<div class="empty">Rien à faire pour l'instant.</div>`}
@@ -296,7 +295,7 @@ function openSheet(i){
 }
 function drawSheet(){
   const e=edit,names=[...new Set(D.paies.map(p=>p.intervenant))].sort();
-  $("pn").innerHTML=`<div class="ph" style="background:${MQ[e.marque].h}"><button class="ico" data-a="close" aria-label="Fermer">${xic}</button><h2 id="sht">${e.id?"Modifier l'inter":"Nouvelle inter"}</h2></div>
+  $("pn").innerHTML=`<div class="ph"><button class="ico" data-a="close" aria-label="Fermer">${xic}</button><h2 id="sht">${e.id?"Modifier l'inter":"Nouvelle inter"}</h2></div>
   <div class="bd"><form class="f" id="ff" autocomplete="off">
    <div><div class="mt" style="font-size:14px;color:var(--mut);margin-bottom:6px">Marque</div><div class="seg" data-k="marque">${Object.entries(MQ).map(([k,v])=>`<button type="button" data-v="${k}" aria-pressed="${e.marque===k}">${esc(v.n)}</button>`).join("")}</div></div>
    <label>Client<input id="fc" name="client" required value="${esc(e.client)}" placeholder="Ex. Century 21 Cannes"></label>
@@ -313,7 +312,7 @@ function drawSheet(){
    <label>Notes<textarea name="notes" placeholder="Adresse, accès, contact…">${esc(e.notes)}</textarea></label>
    ${e.id?`<button type="button" class="btn danger" data-a="del">Supprimer l'inter</button>`:""}
   </form></div>
-  <div class="ft"><button class="btn ghost" data-a="close">Annuler</button><button class="btn" data-a="save" style="background:${MQ[e.marque].h}">Enregistrer</button></div>`;
+  <div class="ft"><button class="btn ghost" data-a="close">Annuler</button><button class="btn" data-a="save">Enregistrer</button></div>`;
   recap();
 }
 function readForm(){const f=$("ff");if(!f)return;const fd=new FormData(f);["client","date","prestation","prix","notes"].forEach(k=>edit[k]=fd.get(k)??"");
