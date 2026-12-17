@@ -8,9 +8,9 @@
 <title>Flex BTP · Suivi des inters</title>
 <meta name="claude:search" content="Application mobile Flex BTP de suivi des interventions pour trois marques du bâtiment : dépannage, climatisation et rénovation. On y ajoute des inters, on coche les factures faites, on suit la paie des intervenants et une liste de tâches. En-tête coloré selon la marque, cartes blanches et barre d’onglets en bas, façon app de gestion terrain.">
 <link rel="icon" href="favicon.ico" sizes="48x48">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Flex BTP">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -33,7 +33,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 header{background:var(--bg);color:var(--ink);padding:calc(14px + env(safe-area-inset-top)) 0 16px;border-bottom:3px solid transparent;border-image:var(--strip) 1}
 .brand{display:flex;align-items:center;gap:10px}
 .brand img{width:38px;height:38px;border-radius:10px;box-shadow:0 0 0 1px var(--line)}
-.lg{display:flex;align-items:center;gap:10px}.lg b{font:800 22px/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em}.lg em{font:600 22px/1 "Bricolage Grotesque",sans-serif;font-style:normal;color:var(--mut)}
+.lg{display:flex;align-items:center;gap:8px}.lg img{height:30px;width:auto;display:block;border-radius:0;box-shadow:none}.lg em{font:800 24px/1 "Bricolage Grotesque",sans-serif;font-style:normal;letter-spacing:-.025em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-top:2px}
 .brand b{display:block;font:700 16px/1.2 "Bricolage Grotesque",sans-serif}.brand small{color:var(--mut);font-size:13px}
 .brand .sp{flex:1}
 .ico{width:44px;height:44px;border-radius:50%;border:0;background:#fff;box-shadow:var(--shadow);color:var(--ink);display:grid;place-items:center;cursor:pointer}
@@ -169,7 +169,7 @@ main{padding:18px 0}
 const KEY="azur-suivi-v1";
 const MQ={depannage06:{n:"Dépannage 06",c:"#e85a12",h:"#05234a"},atelierduclimat:{n:"Atelier du Climat",c:"#1e6ff0",h:"#0b2b5c"},remisaneuf:{n:"Remis à Neuf",c:"#9a7a52",h:"#3a2e24"}};
 const PREST={depannage06:["Électricité","Plomberie","Climatisation","Débouchage"],atelierduclimat:["Pose clim","Entretien clim","Dépannage clim","Pompe à chaleur"],remisaneuf:["Peinture","Remise en état","Rénovation salle de bain","Rénovation cuisine"]};
-const LOGO=`<span class="lg"><img src="icon-192.png" alt=""><b>Flex</b><em>BTP</em></span>`;
+const LOGO=`<span class="lg"><img src="assets/flex-logo.png" alt="Flex"><em>BTP</em></span>`;
 const ST={a_planifier:"À planifier",planifie:"Planifié",terminee:"Terminée",annulee:"Annulée"};
 const RG={facture:"Facture",especes:"Espèces"};
 
