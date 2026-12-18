@@ -18,7 +18,7 @@ App web installable sur téléphone (Safari : Partager > Sur l'écran d'accueil 
 
 Logo : celui d'Atelier du Climat dans l'en-tête (`assets/logo-atelier-du-climat.png`). Icône d'app : le toit, le flocon et la ligne tricolore du logo, sur fond blanc.
 
-Couleurs, ombres et polices reprises de l'app Flex : encre #1C0B3B, fond #FBF9FF, teinte #F5F1FE, indigo #4A1FF5, dégradé indigo, magenta, rose, ambre pour les boutons d'action. Polices Bricolage Grotesque (titres) et Figtree (texte). Couleurs des marques alignées sur Flex : Dépannage 06 #E85A12, Atelier du Climat #1E6FF0, Remis à Neuf #9A7A52.
+Couleurs reprises du logo Atelier du Climat : bleu marine #03244C (textes, boutons, sélection), fond #F6F8FB, bleu #0063BB (montants à traiter, statut planifié), rouge #DF181B (compteurs), ligne tricolore bleu, gris, rouge sous l'en-tête. Polices Montserrat (titres, comme le logo) et Figtree (texte). Les trois marques gardent chacune leur couleur de repère.
 
 ## Données
 
