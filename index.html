@@ -74,7 +74,7 @@ main{padding:18px 0}
 .price{font:700 16px Montserrat,sans-serif;white-space:nowrap}
 .pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;white-space:nowrap}
 .pm{background:color-mix(in srgb,var(--bc) 14%,#fff);color:color-mix(in srgb,var(--bc) 70%,#000)}
-.s-a_planifier{background:#fff0dc;color:#b86200}.s-planifie{background:#e3effa;color:#0063bb}
+.s-a_planifier{background:#fff0dc;color:#b86200}.s-devis_valide{background:#e6ecf5;color:#03244c}.s-planifie{background:#e3effa;color:#0063bb}
 .s-terminee{background:#dff6ea;color:var(--ok)}.s-annulee{background:#f1f2f4;color:var(--mut)}
 .r-facture{background:var(--pri-soft);color:var(--pri)}.r-especes{background:#fff0dc!important;color:#b86200!important}.r-especes{background:#f4ead2;color:#6b4e00}
 .f-ok{background:#dff6ea;color:var(--ok)}.f-no{background:#fde8ec;color:var(--err)}
@@ -131,7 +131,7 @@ main{padding:18px 0}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .seg{display:flex;background:var(--soft);border-radius:12px;padding:4px;gap:4px;flex-wrap:wrap}
 .seg button{flex:1;border:0;background:none;border-radius:9px;min-height:42px;font-weight:600;color:var(--navy);cursor:pointer;font-size:14px;padding:0 8px}
-.seg button[aria-pressed=true]{background:#fff;box-shadow:var(--shadow)}
+.seg[data-k=statut]{display:grid;grid-template-columns:1fr 1fr}.seg button[aria-pressed=true]{background:#fff;box-shadow:var(--shadow)}
 .sw{display:flex;align-items:center;gap:12px;background:var(--soft);border-radius:12px;padding:12px;cursor:pointer;font-weight:600;color:var(--navy)}
 .paies{display:grid;gap:8px}
 .pl{display:grid;grid-template-columns:minmax(0,1fr) 110px 44px;gap:8px;align-items:center}
@@ -170,7 +170,7 @@ const KEY="azur-suivi-v1";
 const MQ={depannage06:{n:"Dépannage 06",c:"#e85a12",h:"#05234a"},atelierduclimat:{n:"Atelier du Climat",c:"#1e6ff0",h:"#0b2b5c"},remisaneuf:{n:"Remis à Neuf",c:"#9a7a52",h:"#3a2e24"}};
 const PREST={depannage06:["Électricité","Plomberie","Climatisation","Débouchage"],atelierduclimat:["Pose clim","Entretien clim","Dépannage clim","Pompe à chaleur"],remisaneuf:["Peinture","Remise en état","Rénovation salle de bain","Rénovation cuisine"]};
 const LOGO=`<span class="lg"><img src="assets/logo-atelier-du-climat.png" alt="Atelier du Climat"></span>`;
-const ST={a_planifier:"Devis envoyé",planifie:"Planifié",terminee:"Terminée",annulee:"Annulée"};
+const ST={a_planifier:"Devis envoyé",devis_valide:"Devis validé à planifier",planifie:"Planifié",terminee:"Terminée"};
 const RG={facture:"Facture",especes:"Espèces"};
 
 let D={inters:[],paies:[],todos:[]};
@@ -229,7 +229,7 @@ function render(){
 function card(i){
   const ps=paiesOf(i.id),m=MQ[i.marque]||{};
   return `<button class="card" style="${bc(i.marque)}" data-a="open" data-id="${esc(i.id)}"><div class="top"><div><h3>${esc(i.client)}</h3><div class="meta">${esc(dfr(i.date))}${i.prestation?" · "+esc(i.prestation):""}</div></div><span class="price">${i.prix!=null?eur(i.prix):"Prix ?"}</span></div>
-  <div class="row">${mq?"":`<span class="pill pm">${esc(m.n||"")}</span>`}<span class="pill s-${esc(i.statut)}">${ST[i.statut]||""}</span><span class="pill r-${esc(i.reglement)}">${RG[i.reglement]||""}</span>${i.reglement==="facture"&&i.statut==="terminee"?`<span class="pill ${i.facture_faite?"f-ok":"f-no"}">${i.facture_faite?"Facture faite":"Facture à faire"}</span>`:""}</div>
+  <div class="row">${mq?"":`<span class="pill pm">${esc(m.n||"")}</span>`}<span class="pill s-${esc(i.statut)}">${ST[i.statut]||"Annulée"}</span><span class="pill r-${esc(i.reglement)}">${RG[i.reglement]||""}</span>${i.reglement==="facture"&&i.statut==="terminee"?`<span class="pill ${i.facture_faite?"f-ok":"f-no"}">${i.facture_faite?"Facture faite":"Facture à faire"}</span>`:""}</div>
   ${ps.length?`<div class="who" style="margin-top:8px">${ps.map(p=>esc(p.intervenant)+" "+eur(p.montant)).join(", ")}</div>`:""}
   ${i.prix!=null?(()=>{const r=rep(i,ps);return `<div class="who" style="margin-top:4px">${r.azur?"AZUR BTP "+eur(r.azur)+" · ":""}Khalil ${eur(r.khalil)} (${pK(i)} %) · Alex ${eur(r.alex)} (${100-pK(i)} %)</div>`})():""}</button>`;
 }
@@ -237,12 +237,12 @@ function bilan(){
   const mois=new Date().toISOString().slice(0,7);
   return `<div class="bilan">${Object.entries(MQ).map(([k,v])=>{const xs=D.inters.filter(i=>i.marque===k&&i.statut!=="annulee");const mm=xs.filter(i=>(i.date||"").startsWith(mois));
     const term=mm.filter(i=>i.statut==="terminee");const caT=term.reduce((s,i)=>s+(Number(i.prix)||0),0);const net=term.reduce((s,i)=>s+rep(i).reste,0);
-    const av=xs.filter(i=>i.statut==="a_planifier"||i.statut==="planifie").length;
+    const av=xs.filter(i=>["a_planifier","devis_valide","planifie"].includes(i.statut)).length;
     return `<button class="bl" style="${bc(k)}" data-m="${k}" aria-label="Voir ${esc(v.n)}"><h3>${esc(v.n)}</h3><span class="v">${eur0(caT)}</span><span class="s">réalisé ce mois</span><span class="s">à partager ${eur0(net)}</span><span class="s">${av} à venir</span></button>`}).join("")}</div>`;
 }
 function vInters(){
-  const F={actives:i=>i.statut==="a_planifier"||i.statut==="planifie",a_planifier:i=>i.statut==="a_planifier",planifie:i=>i.statut==="planifie",terminee:i=>i.statut==="terminee",annulee:i=>i.statut==="annulee",toutes:()=>true};
-  const L={actives:"À venir",a_planifier:"Devis envoyés",planifie:"Planifiées",terminee:"Terminées",annulee:"Annulées",toutes:"Toutes"};
+  const F={actives:i=>["a_planifier","devis_valide","planifie"].includes(i.statut),a_planifier:i=>i.statut==="a_planifier",devis_valide:i=>i.statut==="devis_valide",planifie:i=>i.statut==="planifie",terminee:i=>i.statut==="terminee",toutes:()=>true};
+  const L={actives:"À venir",a_planifier:"Devis envoyés",devis_valide:"À planifier",planifie:"Planifiées",terminee:"Terminées",toutes:"Toutes"};
   const all=IN();let xs=all.filter(F[filt]);
   if(filt==="terminee"||filt==="toutes")xs=xs.slice().reverse();
   const groups=mq?[[mq,xs]]:Object.keys(MQ).map(k=>[k,xs.filter(i=>i.marque===k)]);
