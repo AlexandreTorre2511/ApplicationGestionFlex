@@ -170,7 +170,7 @@ const KEY="azur-suivi-v1";
 const MQ={depannage06:{n:"Dépannage 06",c:"#e85a12",h:"#05234a"},atelierduclimat:{n:"Atelier du Climat",c:"#1e6ff0",h:"#0b2b5c"},remisaneuf:{n:"Remis à Neuf",c:"#9a7a52",h:"#3a2e24"}};
 const PREST={depannage06:["Électricité","Plomberie","Climatisation","Débouchage"],atelierduclimat:["Pose clim","Entretien clim","Dépannage clim","Pompe à chaleur"],remisaneuf:["Peinture","Remise en état","Rénovation salle de bain","Rénovation cuisine"]};
 const LOGO=`<span class="lg"><img src="assets/logo-atelier-du-climat.png" alt="Atelier du Climat"></span>`;
-const ST={a_planifier:"À planifier",planifie:"Planifié",terminee:"Terminée",annulee:"Annulée"};
+const ST={a_planifier:"Devis envoyé",planifie:"Planifié",terminee:"Terminée",annulee:"Annulée"};
 const RG={facture:"Facture",especes:"Espèces"};
 
 let D={inters:[],paies:[],todos:[]};
@@ -242,7 +242,7 @@ function bilan(){
 }
 function vInters(){
   const F={actives:i=>i.statut==="a_planifier"||i.statut==="planifie",a_planifier:i=>i.statut==="a_planifier",planifie:i=>i.statut==="planifie",terminee:i=>i.statut==="terminee",annulee:i=>i.statut==="annulee",toutes:()=>true};
-  const L={actives:"À venir",a_planifier:"À planifier",planifie:"Planifiées",terminee:"Terminées",annulee:"Annulées",toutes:"Toutes"};
+  const L={actives:"À venir",a_planifier:"Devis envoyés",planifie:"Planifiées",terminee:"Terminées",annulee:"Annulées",toutes:"Toutes"};
   const all=IN();let xs=all.filter(F[filt]);
   if(filt==="terminee"||filt==="toutes")xs=xs.slice().reverse();
   const groups=mq?[[mq,xs]]:Object.keys(MQ).map(k=>[k,xs.filter(i=>i.marque===k)]);

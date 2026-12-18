@@ -7,7 +7,7 @@ App web installable sur téléphone (Safari : Partager > Sur l'écran d'accueil 
 
 ## Ce que fait l'app
 
-- Inters : client, date, prestation, prix HT, statut (à planifier, planifié, terminée, annulée), règlement (facture ou espèces), notes. Bilan du mois par marque : CA réalisé, marge après paie, inters à venir.
+- Inters : client, date, prestation, prix HT, statut (devis envoyé, planifié, terminée, annulée), règlement (facture ou espèces), notes. Bilan du mois par marque : CA réalisé, marge après paie, inters à venir.
 - Facture : inters terminées à facturer, à cocher une fois la facture faite.
 - Répartition : sur une inter facturée, 10 % du prix HT reviennent à AZUR BTP. Le reste, après la paie des intervenants, est partagé entre Khalil et Alex selon le pourcentage choisi sur chaque inter (repris par défaut de la dernière inter saisie). Totaux du mois dans l'onglet Paie.
 - Paie : ce qui reste à virer à chaque intervenant, inter par inter.
