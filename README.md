@@ -1,4 +1,4 @@
-# Flex BTP · Suivi des inters
+# Atelier du Climat · Suivi des inters
 
 App de suivi des interventions des trois marques AZUR BTP : Dépannage 06, Atelier du Climat et Remis à Neuf.
 Reprise du module « Suivi des inters » de l'app ETHEREA Services, avec un filtre par marque.
@@ -16,7 +16,7 @@ App web installable sur téléphone (Safari : Partager > Sur l'écran d'accueil 
 
 ## Charte
 
-Logo : celui de l'app Flex (le X en dégradé et le mot Flex), suivi de « BTP » dans le dégradé du logo. Mêmes icônes d'app que Flex. Planche complète dans `assets/charte.svg`.
+Logo : celui d'Atelier du Climat dans l'en-tête (`assets/logo-atelier-du-climat.png`). Icône d'app : le toit, le flocon et la ligne tricolore du logo, sur fond blanc.
 
 Couleurs, ombres et polices reprises de l'app Flex : encre #1C0B3B, fond #FBF9FF, teinte #F5F1FE, indigo #4A1FF5, dégradé indigo, magenta, rose, ambre pour les boutons d'action. Polices Bricolage Grotesque (titres) et Figtree (texte). Couleurs des marques alignées sur Flex : Dépannage 06 #E85A12, Atelier du Climat #1E6FF0, Remis à Neuf #9A7A52.
 

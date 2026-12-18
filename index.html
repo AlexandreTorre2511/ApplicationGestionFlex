@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fbf9ff">
 <meta name="robots" content="noindex">
-<title>Flex BTP · Suivi des inters</title>
-<meta name="claude:search" content="Application mobile Flex BTP de suivi des interventions pour trois marques du bâtiment : dépannage, climatisation et rénovation. On y ajoute des inters, on coche les factures faites, on suit la paie des intervenants et une liste de tâches. En-tête coloré selon la marque, cartes blanches et barre d’onglets en bas, façon app de gestion terrain.">
+<title>Atelier du Climat · Suivi des inters</title>
+<meta name="claude:search" content="Application mobile Atelier du Climat de suivi des interventions pour trois marques du bâtiment : dépannage, climatisation et rénovation. On y ajoute des inters, on coche les factures faites, on suit la paie des intervenants et une liste de tâches. En-tête coloré selon la marque, cartes blanches et barre d’onglets en bas, façon app de gestion terrain.">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="apple-mobile-web-app-title" content="Flex BTP">
+<meta name="apple-mobile-web-app-title" content="Atelier du Climat">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -33,7 +33,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 header{background:var(--bg);color:var(--ink);padding:calc(14px + env(safe-area-inset-top)) 0 16px;border-bottom:3px solid transparent;border-image:var(--strip) 1}
 .brand{display:flex;align-items:center;gap:10px}
 .brand img{width:38px;height:38px;border-radius:10px;box-shadow:0 0 0 1px var(--line)}
-.lg{display:flex;align-items:center;gap:8px}.lg img{height:30px;width:auto;display:block;border-radius:0;box-shadow:none}.lg em{font:800 24px/1 "Bricolage Grotesque",sans-serif;font-style:normal;letter-spacing:-.025em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-top:2px}
+.lg{display:flex;align-items:center;gap:8px}.lg img{height:46px;width:auto;display:block;border-radius:0;box-shadow:none}.lg em{font:800 24px/1 "Bricolage Grotesque",sans-serif;font-style:normal;letter-spacing:-.025em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-top:2px}
 .brand b{display:block;font:700 16px/1.2 "Bricolage Grotesque",sans-serif}.brand small{color:var(--mut);font-size:13px}
 .brand .sp{flex:1}
 .ico{width:44px;height:44px;border-radius:50%;border:0;background:#fff;box-shadow:var(--shadow);color:var(--ink);display:grid;place-items:center;cursor:pointer}
@@ -169,7 +169,7 @@ main{padding:18px 0}
 const KEY="azur-suivi-v1";
 const MQ={depannage06:{n:"Dépannage 06",c:"#e85a12",h:"#05234a"},atelierduclimat:{n:"Atelier du Climat",c:"#1e6ff0",h:"#0b2b5c"},remisaneuf:{n:"Remis à Neuf",c:"#9a7a52",h:"#3a2e24"}};
 const PREST={depannage06:["Électricité","Plomberie","Climatisation","Débouchage"],atelierduclimat:["Pose clim","Entretien clim","Dépannage clim","Pompe à chaleur"],remisaneuf:["Peinture","Remise en état","Rénovation salle de bain","Rénovation cuisine"]};
-const LOGO=`<span class="lg"><img src="assets/flex-logo.png" alt="Flex"><em>BTP</em></span>`;
+const LOGO=`<span class="lg"><img src="assets/logo-atelier-du-climat.png" alt="Atelier du Climat"></span>`;
 const ST={a_planifier:"À planifier",planifie:"Planifié",terminee:"Terminée",annulee:"Annulée"};
 const RG={facture:"Facture",especes:"Espèces"};
 
@@ -217,7 +217,7 @@ function render(){
   const af=aFacturer(),av=aVirer(),td=TD().filter(t=>!t.fait);
   const ca=IN().filter(i=>i.statut!=="annulee").reduce((s,i)=>s+(Number(i.prix)||0),0);
   document.documentElement.style.setProperty("--strip",mq?`linear-gradient(90deg,${MQ[mq].c},${MQ[mq].c})`:"var(--grad)");
-  $("app").innerHTML=`<header><div class="wrap"><div class="brand">${mq?`<img src="icon-192.png" alt=""><div><b>${esc(MQ[mq].n)}</b><small>Flex BTP · Suivi des inters</small></div>`:`<div><h1 style="margin:0">${LOGO}</h1></div>`}<div class="sp"></div><button class="ico" data-a="reglages" aria-label="Sauvegarde et réglages"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg></button></div>
+  $("app").innerHTML=`<header><div class="wrap"><div class="brand">${mq?`<img src="icon-192.png" alt=""><div><b>${esc(MQ[mq].n)}</b><small>Atelier du Climat · Suivi des inters</small></div>`:`<div><h1 style="margin:0">${LOGO}</h1></div>`}<div class="sp"></div><button class="ico" data-a="reglages" aria-label="Sauvegarde et réglages"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg></button></div>
   <div class="marques" role="group" aria-label="Marque"><button class="mq" data-m="" aria-pressed="${!mq}">Toutes</button>${Object.entries(MQ).map(([k,v])=>`<button class="mq" data-m="${k}" aria-pressed="${mq===k}"><i style="background:${v.c}"></i>${esc(v.n)}</button>`).join("")}</div>
   <div class="kpis"><div class="kpi ${af.length?"hot":""}"><span>À facturer</span><b>${af.length}</b></div><div class="kpi ${av.length?"hot":""}"><span>À virer</span><b>${eur0(av.reduce((s,p)=>s+Number(p.montant),0))}</b></div><div class="kpi"><span>CA des inters</span><b>${eur0(ca)}</b></div></div></div></header>
   <main><div class="wrap" id="view"></div></main>
